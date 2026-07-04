@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScribblyProject - Beranda</title>
+    <style>
+        /* === RESET & FONTS === */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body { 
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; 
+            color: #333; 
+            line-height: 1.6; 
+            position: relative; 
+            overflow-x: hidden; 
+        }
+
+        /* === BACKGROUND ANIMASI FULL SCREEN === */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(rgba(80, 80, 80, 0.85), rgba(30, 160, 100, 0.85)), 
+                        url('https://images.unsplash.com/photo-1513364776144-60967b0f800f?q=80&w=1200') no-repeat center center/cover;
+            z-index: -1;
+            animation: zoomBackground 20s infinite alternate ease-in-out;
+        }
+
+        /* === Animasi Zoom === */
+        @keyframes zoomBackground {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.15); } 
+        }
+
+        /* === HEADER / NAVBAR === */
+        header { background-color: rgba(255, 255, 255, 0.95); padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; position: sticky; top: 0; z-index: 100; backdrop-filter: blur(5px); }
+        .logo { font-weight: bold; font-size: 18px; color: #111; letter-spacing: 0.5px; }
+        nav a { text-decoration: none; color: #555; margin-left: 20px; font-size: 14px; font-weight: 500; transition: color 0.2s; }
+        nav a:hover, nav a.active { color: #1ea064; }
+
+        .hero { 
+            height: 450px; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+            text-align: center; 
+            color: #ffffff; 
+            padding: 0 20px; 
+        }
+        .hero h1 { font-size: 42px; margin-bottom: 15px; font-weight: 800; letter-spacing: 1px; }
+        .hero p { font-size: 16px; opacity: 0.9; max-width: 600px; margin-bottom: 30px; }
+        .btn-primary { 
+            background-color: #ffffff; 
+            color: #1ea064; 
+            padding: 12px 30px; 
+            border-radius: 30px; 
+            text-decoration: none; 
+            font-weight: bold; 
+            font-size: 15px; 
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 6px 15px rgba(0,0,0,0.15); }
+
+        .container { max-width: 1000px; margin: 60px auto; padding: 0 20px; }
+        
+        .section-title { text-align: center; font-size: 24px; color: #ffffff; margin-bottom: 40px; position: relative; text-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+
+        .section-title::after { content: ''; display: block; width: 60px; height: 3px; background-color: #32d08a; margin: 10px auto 0; border-radius: 2px; }
+
+        .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-bottom: 60px; }
+        .feature-card { background: rgba(255, 255, 255, 0.95); padding: 30px 20px; border-radius: 12px; text-align: center; box-shadow: 0 8px 25px rgba(0,0,0,0.1); border: 1px solid rgba(255,255,255,0.2); backdrop-filter: blur(5px); transition: transform 0.3s; }
+        .feature-card:hover { transform: translateY(-5px); }
+        .feature-icon { font-size: 36px; margin-bottom: 15px; }
+        .feature-card h3 { font-size: 16px; margin-bottom: 10px; color: #222; }
+        .feature-card p { font-size: 13px; color: #666; }
+
+        .how-it-works { background-color: rgba(255, 255, 255, 0.95); border-radius: 12px; padding: 40px; box-shadow: 0 8px 25px rgba(0,0,0,0.1); backdrop-filter: blur(5px); }
+        .step-list { display: flex; flex-direction: column; gap: 20px; }
+        .step-item { display: flex; align-items: flex-start; gap: 15px; }
+        .step-number { background-color: #1ea064; color: white; width: 30px; height: 30px; display: flex; justify-content: center; align-items: center; border-radius: 50%; font-weight: bold; flex-shrink: 0; box-shadow: 0 4px 10px rgba(30, 160, 100, 0.3); }
+        .step-text h4 { font-size: 15px; color: #222; margin-bottom: 5px; }
+        .step-text p { font-size: 13px; color: #666; }
+
+        /* RESPONSIVE LAYOUT */
+        @media (max-width: 768px) {
+            .features { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 32px; }
+        }
+
+        /* === FOOTER === */
+        .footer { text-align: center; font-size: 12px; color: rgba(255, 255, 255, 0.7); padding: 30px 0; border-top: 1px solid rgba(255, 255, 255, 0.2); margin-top: 60px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">SCRIBBLYPROJECT</div>
+        <nav>
+            <a href="index.html" class="active">Beranda</a>
+            <a href="katalog.html">Katalog</a>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <h1>Wujudkan Kreativitasmu.</h1>
+        <p>ScribblyProject menyediakan berbagai pilihan template bingkai photobooth estetik dan desain buku gambar anak-anak custom yang sangat mudah diedit langsung menggunakan Canva.</p>
+        <a href="katalog.html" class="btn-primary">Lihat Katalog Kami</a>
+    </div>
+
+    <div class="container">
+        
+        <h2 class="section-title">Mengapa Memilih Kami?</h2>
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">✨</div>
+                <h3>Desain Estetik & Kekinian</h3>
+                <p>Koleksi template kami dirancang dengan gaya modern yang cocok untuk berbagai event, mulai dari ulang tahun hingga photobooth pernikahan.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🛠️</div>
+                <h3>Sangat Mudah Diedit</h3>
+                <p>Tidak perlu keahlian desain pro. Semua template terintegrasi penuh dengan Canva, sehingga Anda bisa mengubah teks dan foto dengan sekali klik.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💸</div>
+                <h3>Harga Terjangkau</h3>
+                <p>Dapatkan kualitas desain premium dengan harga yang sangat ramah di kantong, siap digunakan berulang kali untuk kebutuhan Anda.</p>
+            </div>
+        </div>
+
+        <h2 class="section-title">Cara Pemesanan</h2>
+        <div class="how-it-works">
+            <div class="step-list">
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <div class="step-text">
+                        <h4>Pilih Template di Katalog</h4>
+                        <p>Telusuri halaman <strong>Katalog</strong> kami dan pilih desain bingkai photobooth atau buku gambar yang paling Anda sukai.</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <div class="step-text">
+                        <h4>Lakukan Pembayaran</h4>
+                        <p>Klik tombol <strong>Beli Sekarang</strong> pada produk pilihan Anda, lalu ikuti instruksi transfer ke rekening yang tertera (BCA/Dana).</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <div class="step-text">
+                        <h4>Konfirmasi via WhatsApp</h4>
+                        <p>Kirimkan bukti transfer Anda melalui tautan WhatsApp yang tersedia. Kami akan segera mengirimkan link Canva premium milik Anda!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        &copy; 2026 ScribblyProject. All rights reserved.
+    </div>
+
+</body>
+</html>

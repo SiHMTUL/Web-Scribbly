@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScribblyProject - Catalog</title>
+    <style>
+        /* === RESET & FONTS === */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f8f9fa; color: #333; padding-bottom: 60px; }
+
+        /* === HEADER / NAVBAR === */
+        header { background-color: #ffffff; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; position: sticky; top: 0; z-index: 100; }
+        .logo { font-weight: bold; font-size: 18px; color: #111; letter-spacing: 0.5px; }
+        nav a { text-decoration: none; color: #555; margin-left: 20px; font-size: 14px; font-weight: 500; transition: color 0.2s; }
+        nav a:hover, nav a.active { color: #1ea064; }
+
+        /* === HERO BANNER === */
+        .hero {
+            background: linear-gradient(rgba(80, 80, 80, 0.85), rgba(30, 160, 100, 0.85)), 
+                        url('https://images.unsplash.com/photo-1513364776144-60967b0f800f?q=80&w=1200') no-repeat center center/cover; 
+            height: 220px; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+            text-align: center; 
+            color: #ffffff; 
+            padding: 0 20px; 
+            margin-bottom: 40px; 
+        }
+        .hero h1 { font-size: 32px; margin-bottom: 10px; font-weight: 700; }
+        .hero p { font-size: 14px; opacity: 0.9; }
+
+        /* === STRUKTUR KATEGORI & GRID === */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        .category-title {
+            font-size: 22px; 
+            color: #111; 
+            margin: 40px 0 20px 0; 
+            padding-bottom: 8px; 
+            border-bottom: 2px solid #1ea064;
+            display: inline-block; 
+        }
+        .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+        /* === KARTU PRODUK (CARD) === */
+        .product-card {
+            background-color: #ffffff; border: 1px solid #e9ecef; border-radius: 12px; padding: 15px; text-align: center; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02); transition: transform 0.2s ease, box-shadow 0.2s ease; 
+            display: flex; flex-direction: column; 
+        }
+        .product-card:hover { transform: translateY(-4px); box-shadow: 0 6px 18px rgba(0,0,0,0.06); }
+        .product-image { width: 100%; height: 180px; object-fit: contain; border-radius: 6px; background-color: #f1f3f5; margin-bottom: 12px; }
+        .product-title { font-size: 14px; color: #222; font-weight: 600; margin-bottom: 6px; min-height: 40px; display: flex; align-items: center; justify-content: center; }
+        .product-price { font-size: 14px; color: #1ea064; font-weight: bold; margin-bottom: 12px; flex-grow: 1; }
+
+        /* === TOMBOL BELI === */
+        .btn-canva {
+            display: block; width: 100%; padding: 8px 0; 
+            background: linear-gradient(45deg, #1ea064, #32d08a); 
+            color: white; text-decoration: none; font-size: 12px; font-weight: 600; border-radius: 6px; transition: opacity 0.2s; 
+        }
+        .btn-canva:hover { opacity: 0.9; }
+
+        /* RESPONSIVE LAYOUT */
+        @media (max-width: 992px) { .product-grid { grid-template-columns: repeat(3, 1fr); } }
+        @media (max-width: 768px) { .product-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 480px) { .product-grid { grid-template-columns: 1fr; } }
+        .footer { text-align: center; font-size: 12px; color: #86868b; margin-top: 60px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">SCRIBBLYPROJECT</div>
+        <nav>
+            <a href="index.html">Beranda</a>
+            <a href="katalog.html" class="active">Katalog</a>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <h1>SCRIBBLYPROJECT</h1>
+        <p>Template Bingkai Photobooth Estetik & Buku Gambar Kreatif</p>
+    </div>
+
+    <div class="container">
+        
+        <h2 class="category-title">📚 Kategori Buku Gambar</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="Images/A4CLR.jpeg" alt="Buku Gambar 1" class="product-image">
+                <h3 class="product-title">Template Buku Gambar Custom A4</h3>
+                <p class="product-price">Rp 17.000</p>
+                <a href="pembayaran.html?produk=Template%20Buku%20Gambar%20Custom%20A4&harga=17.000" class="btn-canva">Beli Sekarang</a>
+            </div>
+            <div class="product-card">
+                <img src="Images/A5CLR.jpeg" alt="Buku Gambar 2" class="product-image">
+                <h3 class="product-title">Template Sketsa Buku Gambar A5</h3>
+                <p class="product-price">Rp 15.000</p>
+                <a href="pembayaran.html?produk=Template%20Sketsa%20Buku%20Gambar%20A5&harga=15.000" class="btn-canva">Beli Sekarang</a>
+            </div>
+        </div>
+
+        <h2 class="category-title">📸 Kategori Bingkai Photobooth</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="Images/EnvelopeFrame.jpeg" alt="Bingkai 1" class="product-image">
+                <h3 class="product-title">Bingkai PhotoBooth Envelope</h3>
+                <p class="product-price">Rp 6.000</p>
+                <a href="pembayaran.html?produk=Bingkai%20Photobooth%20Envelop%20v1&harga=6.000" class="btn-canva">Beli Sekarang</a>
+            </div>
+            <div class="product-card">
+                <img src="Images/RetroFrame.jpeg" alt="Bingkai 2" class="product-image">
+                <h3 class="product-title">Bingkai PhotoBooth Retro Vintage</h3>
+                <p class="product-price">Rp 6.000</p>
+                <a href="pembayaran.html?produk=Bingkai%20Photobooth%20Retro%20Vintage&harga=6.000" class="btn-canva">Beli Sekarang</a>
+            </div>
+            <div class="product-card">
+                <img src="Images/CameraFrame.jpeg" alt="Bingkai 3" class="product-image">
+                <h3 class="product-title">Bingkai PhotoBooth Old Camera</h3>
+                <p class="product-price">Rp 6.000</p>
+                <a href="pembayaran.html?produk=Bingkai%20Photobooth%20Old%20Camera&harga=6.000" class="btn-canva">Beli Sekarang</a>
+            </div>
+            <div class="product-card">
+                <img src="Images/FlowerFrame.jpeg" alt="Bingkai 4" class="product-image">
+                <h3 class="product-title">Bingkai PhotoBooth Bunga</h3>
+                <p class="product-price">Rp 6.000</p>
+                <a href="pembayaran.html?produk=Bingkai%20Photobooth%20Bunga&harga=6.000" class="btn-canva">Beli Sekarang</a>
+            </div>
+            <div class="product-card">
+                <img src="Images/JeansFrame.jpeg" alt="Bingkai 5" class="product-image">
+                <h3 class="product-title">Bingkai PhotoBooth Jeans</h3>
+                <p class="product-price">Rp 6.000</p>
+                <a href="pembayaran.html?produk=Bingkai%20Photobooth%20Jeans&harga=6.000" class="btn-canva">Beli Sekarang</a>
+            </div>
+            <div class="product-card">
+                <img src="Images/FilmFrame.jpeg" alt="Bingkai 6" class="product-image">
+                <h3 class="product-title">Bingkai PhotoBooth Film</h3>
+                <p class="product-price">Rp 6.000</p>
+                <a href="pembayaran.html?produk=Bingkai%20Photobooth%20Film&harga=6.000" class="btn-canva">Beli Sekarang</a>
+            </div>
+            <div class="product-card">
+                <img src="Images/GardenFrame.jpeg" alt="Bingkai 7" class="product-image">
+                <h3 class="product-title">Bingkai PhotoBooth Taman</h3>
+                <p class="product-price">Rp 6.000</p>
+                <a href="pembayaran.html?produk=Bingkai%20Photobooth%20Taman&harga=6.000" class="btn-canva">Beli Sekarang</a>
+            </div>
+            <div class="product-card">
+                <img src="Images/InstaFrame.jpeg" alt="Bingkai 8" class="product-image">
+                <h3 class="product-title">Bingkai PhotoBooth Instagram</h3>
+                <p class="product-price">Rp 6.000</p>
+                <a href="pembayaran.html?produk=Bingkai%20Photobooth%20Instagram&harga=6.000" class="btn-canva">Beli Sekarang</a>
+            </div>
+            <div class="product-card">
+                <img src="Images/ComicFrame.jpeg" alt="Bingkai 9" class="product-image">
+                <h3 class="product-title">Bingkai PhotoBooth Komik</h3>
+                <p class="product-price">Rp 6.000</p>
+                <a href="pembayaran.html?produk=Bingkai%20Photobooth%20Komik&harga=6.000" class="btn-canva">Beli Sekarang</a>
+            </div>
+            <div class="product-card">
+                <img src="Images/SaturnFrame.jpeg" alt="Bingkai 10" class="product-image">
+                <h3 class="product-title">Bingkai PhotoBooth Saturn</h3>
+                <p class="product-price">Rp 6.000</p>
+                <a href="pembayaran.html?produk=Bingkai%20Photobooth%20Saturn&harga=6.000" class="btn-canva">Beli Sekarang</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        &copy; 2026 ScribblyProject. All rights reserved.
+    </div>
+
+</body>
+</html>
